@@ -72,30 +72,4 @@ public class Graph {
             if (!visited.contains(neigh)) dfs(neigh, visited);
         }
     }
-
-    public void exportToDot(String filename) throws IOException {
-        try (PrintWriter w = new PrintWriter(filename)) {
-            w.println("graph G {");
-            w.println("  node [shape=circle];");
-            for (Edge e : edges) {
-                w.printf("  \"%s\" -- \"%s\" [label=%d];%n",
-                        e.getFrom(), e.getTo(), e.getWeight());
-            }
-            w.println("}");
-            System.out.println("Created: " + filename);
-        }
-    }
-
-    public static void exportMSTToDot(List<Edge> mstEdges, String filename) throws IOException {
-        try (PrintWriter w = new PrintWriter(filename)) {
-            w.println("graph MST {");
-            w.println("  node [shape=circle, style=filled, fillcolor=lightblue];");
-            for (Edge e : mstEdges) {
-                w.printf("  \"%s\" -- \"%s\" [label=%d, color=red, penwidth=2];%n",
-                        e.getFrom(), e.getTo(), e.getWeight());
-            }
-            w.println("}");
-            System.out.println("Created: " + filename);
-        }
-    }
 }
