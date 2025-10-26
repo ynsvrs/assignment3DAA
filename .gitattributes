@@ -1,2 +1,5 @@
+*.zip filter=lfs diff=lfs merge=lfs -text
+*.json filter=lfs diff=lfs merge=lfs -text
+*.png filter=lfs diff=lfs merge=lfs -text
 src/main/resources/assign_3_xlarge.json filter=lfs diff=lfs merge=lfs -text
 src/main/resources/assign_3_large.json filter=lfs diff=lfs merge=lfs -text
